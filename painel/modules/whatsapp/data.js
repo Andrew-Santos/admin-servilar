@@ -2,7 +2,7 @@
 let Auth;
 export const iniciar = a => { Auth = a; };
 
-const API = 'https://admin-whatsapp-historico.andrewmssantos.workers.dev/whatsapp'; // ajuste se o nome/subdomínio for outro
+const API = window.SERVILAR_ADMIN.whatsapp;
 
 async function pedir(caminho, params = {}, ms = 20000) {
   const q = new URLSearchParams();

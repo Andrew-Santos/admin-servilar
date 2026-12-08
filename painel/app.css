@@ -1,17 +1,12 @@
 /* css/app.css — layout do painel: menu lateral, filtros e área central */
-:root{
-  --teal:#2F9C95; --teal-dark:#1F746F; --teal-soft:#E6F3F2;
-  --bg:#F3F6F6; --surface:#fff; --border:#E3E7E7;
-  --text-1:#14302E; --text-2:#46605E; --text-3:#7C8F8D;
-  --font-title:'Montserrat',system-ui,sans-serif; --font:'Poppins',system-ui,sans-serif;
-  --radius:8px; --radius-lg:12px;
-  --sb-full:224px; --sb-rail:56px; --fl-full:236px; --fl-rail:56px; --bar:52px;
-}
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-[hidden]{display:none!important}
 body{height:100dvh;overflow:hidden;font-family:var(--font);font-size:13px;background:var(--bg);color:var(--text-1);-webkit-font-smoothing:antialiased}
 button{font:inherit}
 :focus-visible{outline:3px solid rgba(47,156,149,.45);outline-offset:2px}
+
+/* Transição: mantém linhas, títulos e imagens como antes do padrão. Sai quando todas as telas forem ajustadas. */
+body{line-height:normal}
+h1,h2,h3{font-family:inherit;line-height:inherit}
+img{max-width:none}
 
 .app{--sb-slot:var(--sb-full);--fl-w:var(--fl-full);display:grid;grid-template-columns:var(--sb-slot) var(--fl-w) minmax(0,1fr);height:100dvh;grid-template-rows:minmax(0,1fr);transition:grid-template-columns .18s ease}
 .app.sb-min{--sb-slot:var(--sb-rail)}
@@ -62,9 +57,9 @@ button{font:inherit}
 .ct-msg{color:var(--text-2)}
 .backdrop{display:none}
 
-.erro{max-width:400px;margin:20vh auto 0;padding:0 24px;text-align:center}
-.erro p{margin-bottom:16px;color:var(--text-2);line-height:1.6}
-.erro button{height:38px;padding:0 20px;font-weight:600;color:#fff;background:var(--teal-dark);border:none;border-radius:var(--radius);cursor:pointer}
+.tela-falha{max-width:400px;margin:20vh auto 0;padding:0 24px;text-align:center}
+.tela-falha p{margin-bottom:16px;color:var(--text-2);line-height:1.6}
+.tela-falha button{height:38px;padding:0 20px;font-weight:600;color:#fff;background:var(--teal-dark);border:none;border-radius:var(--radius);cursor:pointer}
 
 /* ── Desktop ── */
 @media (min-width:901px){

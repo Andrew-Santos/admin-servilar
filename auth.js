@@ -1,6 +1,6 @@
 // js/auth.js — cliente do worker servilar-auth-waba (usado por login.html e index.html)
 // O navegador NÃO fala com o Supabase: tudo passa pelo worker.
-const AUTH_API = 'https://servilar-auth-waba.andrewmssantos.workers.dev'; // troque pela URL do seu worker
+const AUTH_API = window.SERVILAR_ADMIN.auth; // definido em config.js
 
 const Auth = (() => {
   const TOKEN_KEY = 'servilar_admin_token';

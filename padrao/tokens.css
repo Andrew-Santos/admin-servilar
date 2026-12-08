@@ -1,0 +1,58 @@
+/* padrao/tokens.css — cores, fontes e medidas que a plataforma Servilar já usa, num lugar só */
+:root{
+  /* marca */
+  --teal:#2F9C95;          /* marca, foco, mouse sobre o botão principal */
+  --teal-dark:#1F746F;     /* botão principal, links, menu lateral */
+  --teal-soft:#E6F3F2;     /* seleção, destaque leve */
+  --laranja:#E3732D;       /* destaque de marca (nunca texto pequeno) */
+
+  /* superfícies */
+  --bg:#F3F6F6;
+  --surface:#FFFFFF;
+  --surface-2:#FAFBFB;     /* cabeçalho de tabela e de janela */
+  --border:#E3E7E7;
+  --border-forte:#CBD3D2;
+
+  /* texto */
+  --text-1:#14302E;
+  --text-2:#46605E;
+  --text-3:#7C8F8D;
+
+  /* estados: texto, fundo e borda */
+  --ok:#1F746F;     --ok-bg:#E6F3F2;     --ok-borda:#BFE0DD;
+  --aviso:#A4501A;  --aviso-bg:#FDF0E6;  --aviso-borda:#F0C9A8;
+  --neg:#9B2C2C;    --neg-bg:#FDECEC;    --neg-borda:#E9B3B3;
+  --info:#2A5BA3;   --info-bg:#E8F0FB;   --info-borda:#BDD0EE;
+  --neutro:#46605E; --neutro-bg:#EEF1F1;
+
+  /* fontes */
+  --font-title:'Montserrat',system-ui,sans-serif;
+  --font:'Poppins',system-ui,sans-serif;
+  --txt-xs:11px; --txt-sm:12px; --txt-md:13px; --txt-base:14px;
+  --txt-lg:16px; --txt-xl:18px; --txt-2xl:22px; --txt-3xl:26px;
+
+  /* espaços (múltiplos de 4) */
+  --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:20px; --e6:24px; --e7:32px; --e8:48px;
+
+  /* cantos */
+  --raio-sm:6px;     /* itens internos: aba, opção de menu */
+  --radius:8px;      /* botões e campos */
+  --radius-lg:12px;  /* cartões, tabelas, janelas */
+  --raio-pill:99px;  /* selos e chips */
+
+  /* sombras */
+  --sombra-1:0 1px 3px rgba(10,30,28,.10);
+  --sombra-2:0 8px 24px rgba(10,30,28,.18);
+  --sombra-3:0 24px 60px rgba(10,30,28,.30);
+  --veu:rgba(10,30,28,.50);
+
+  /* medidas */
+  --controle-sm:30px; --controle:36px; --controle-lg:44px;
+  --sb-full:224px; --sb-rail:56px; --fl-full:236px; --fl-rail:56px; --bar:52px;
+
+  /* camadas */
+  --z-fixo:10; --z-gaveta:30; --z-menu:40; --z-janela:60; --z-toast:70;
+}
+
+/* Telas de toque e área do parceiro: controles e texto um pouco maiores */
+.confortavel{--controle-sm:34px; --controle:40px; --controle-lg:48px; --txt-md:14px; --text-3:#6B7F7D}

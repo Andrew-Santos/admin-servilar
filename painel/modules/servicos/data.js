@@ -3,7 +3,7 @@ let Auth;
 export const iniciar = a => { Auth = a; };
 
 // ajuste se o nome/subdomínio do worker for outro
-const URL_SERVICOS = 'https://servilar-servicos.andrewmssantos.workers.dev';
+const URL_SERVICOS = window.SERVILAR_ADMIN.servicos;
 const URL_ESPECIALIDADES = URL_SERVICOS + '/especialidades';
 
 const rota = async (url, { metodo = 'GET', corpo } = {}) => {

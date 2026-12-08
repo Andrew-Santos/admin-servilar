@@ -8,6 +8,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="../padrao/tokens.css">
+<link rel="stylesheet" href="../padrao/base.css">
+<link rel="stylesheet" href="../padrao/componentes.css">
+<link rel="stylesheet" href="../padrao/telas.css">
 <link rel="stylesheet" href="./app.css">
 </head>
 <body>
@@ -54,11 +58,12 @@
   <div class="backdrop" id="backdrop"></div>
 </div>
 
-<div class="erro" id="erro-rede" hidden>
+<div class="tela-falha" id="erro-rede" hidden>
   <p>Não foi possível confirmar seu acesso. Verifique a conexão e tente novamente.</p>
   <button onclick="location.reload()">Tentar novamente</button>
 </div>
 
+<script src="../config.js"></script>
 <script src="../auth.js"></script>
 <script type="module">
   import { iniciarMenu } from './menu.js';

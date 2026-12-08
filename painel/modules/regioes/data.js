@@ -23,7 +23,7 @@ export const malhaUF = cod => memo('m' + cod, () => json(`${IBGE}/v3/malhas/esta
 export const municipios = cod => memo('n' + cod, async () =>
   new Map((await json(`${IBGE}/v1/localidades/estados/${cod}/municipios`)).map(m => [m.id, m.nome])));
 
-const REGIOES_API = 'https://servilar-regioes.andrewmssantos.workers.dev/regioes'; // ajuste se o nome/subdomínio for outro
+const REGIOES_API = window.SERVILAR_ADMIN.regioes;
 const rota = async ({ metodo = 'GET', corpo } = {}) => {
   const res = await fetch(REGIOES_API, {
     method: metodo,

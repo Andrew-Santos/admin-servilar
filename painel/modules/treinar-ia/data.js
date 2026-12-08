@@ -2,7 +2,7 @@
 let Auth;
 export const iniciar = a => { Auth = a; };
 
-const API = 'https://servilar-treinar-ia.andrewmssantos.workers.dev/treinar'; // ajuste se o nome/subdomínio for outro
+const API = window.SERVILAR_ADMIN.treinarIa;
 
 async function chamar(metodo, caminho, corpo, ms = 150000) {
   const ctl = new AbortController();

@@ -2,7 +2,7 @@
 let Auth;
 export const iniciar = a => { Auth = a; };
 
-const API = 'https://servilar-pedidos.andrewmssantos.workers.dev/pedidos'; // ajuste se o nome/subdomínio for outro
+const API = window.SERVILAR_ADMIN.pedidos;
 
 async function chamar(caminho = '', opcoes = {}) {
   let res;

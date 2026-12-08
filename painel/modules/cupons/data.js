@@ -3,7 +3,7 @@ let Auth;
 export const iniciar = a => { Auth = a; };
 
 // ajuste se o nome/subdomínio do worker for outro
-const URL_CUPONS = 'https://servilar-cupons.andrewmssantos.workers.dev/cupons';
+const URL_CUPONS = window.SERVILAR_ADMIN.cupons;
 
 const rota = async (url, { metodo = 'GET', corpo } = {}) => {
   const ctl = new AbortController();

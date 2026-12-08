@@ -1,0 +1,25 @@
+/* padrao/telas.css — esqueleto de um módulo dentro do painel */
+
+/* O módulo ocupa a área central: barra, faixa opcional, painel e paginação */
+.modulo{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
+.modulo-barra{flex:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.modulo-resumo{font-size:var(--txt-sm);color:var(--text-3)}
+.modulo-acoes{display:flex;align-items:center;gap:var(--e2);flex-wrap:wrap;margin-left:auto}
+.modulo-painel{flex:1;min-height:0;display:flex;flex-direction:column}
+
+/* cartões de resumo clicáveis (filtro rápido) */
+.resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:var(--e2)}
+.resumo button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;text-align:left;color:var(--text-1);background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-lg);cursor:pointer}
+.resumo strong{font-family:var(--font-title);font-size:20px;line-height:1.1}
+.resumo span{font-size:var(--txt-sm);color:var(--text-2)}
+.resumo button:hover{border-color:var(--teal)}
+.resumo button[aria-pressed="true"]{border-color:var(--teal-dark);background:var(--teal-soft)}
+
+/* ficha dentro de janela larga: lateral fixa + seções */
+.ficha{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr);gap:var(--e5);align-items:start}
+.ficha-lado{position:sticky;top:0;display:grid;gap:14px;justify-items:start}
+.ficha-secoes{display:grid;gap:14px;min-width:0}
+@container (max-width:700px){
+  .ficha{grid-template-columns:minmax(0,1fr)}
+  .ficha-lado{position:static}
+}
