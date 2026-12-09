@@ -1,4 +1,4 @@
-// modules/pedidos/module.js — Pedidos: tabela paginada com filtros; clicar num pedido abre o detalhe em janela (onde se altera o status).
+// modules/pedidos/module.js — Pedidos: tabela paginada com filtros; clicar num pedido abre o detalhe em janela.
 import * as data from './data.js';
 import { STATUS, infoStatus } from './actions.js';
 import { abrirPedido } from './module-detalhe.js';
@@ -34,15 +34,7 @@ export default {
 
     let itens = [], total = 0, pagina = 1, seq = 0, timer = null;
 
-    const abrir = id => { const p = itens.find(i => i.id === id); abrirPedido({ id, numero: p?.numero || id, aoStatus }); };
-
-    // Troca de status feita na janela: atualiza a linha aqui (se o filtro de status deixar de combinar, a linha some no próximo "Atualizar")
-    function aoStatus(id, r) {
-      const p = itens.find(i => i.id === id);
-      if (!p) return;
-      p.status = r.status; if (r.atualizado_em) p.atualizado_em = r.atualizado_em;
-      desenhar();
-    }
+    const abrir = id => { const p = itens.find(i => i.id === id); abrirPedido({ id, numero: p?.numero || id }); };
 
     function desenhar() {
       const paginas = Math.max(1, Math.ceil(total / POR_PAGINA));

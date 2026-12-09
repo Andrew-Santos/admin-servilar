@@ -3,6 +3,7 @@ window.SERVILAR_ADMIN = Object.freeze({
   auth: 'https://servilar-auth-waba.andrewmssantos.workers.dev',
   clientes: 'https://servilar-clientes.andrewmssantos.workers.dev/clientes',
   cupons: 'https://servilar-cupons.andrewmssantos.workers.dev/cupons',
+  pagamentos: 'https://servilar-transacoes.andrewmssantos.workers.dev/pagamentos',
   pedidos: 'https://servilar-pedidos.andrewmssantos.workers.dev/pedidos',
   profissionais: 'https://servilar-profissionais.andrewmssantos.workers.dev/profissionais',
   regioes: 'https://servilar-regioes.andrewmssantos.workers.dev/regioes',

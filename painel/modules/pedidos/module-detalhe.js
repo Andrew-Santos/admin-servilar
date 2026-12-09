@@ -1,4 +1,4 @@
-// modules/pedidos/module-detalhe.js — abre o pedido em janela: busca os dados, monta e salva a troca de status
+// modules/pedidos/module-detalhe.js — abre o pedido em janela: busca os dados e monta
 import * as data from './data.js';
 import { montarDetalhe, seloDoPedido } from './ui-detalhe.js';
 import { abrirJanela } from './ui-modal.js';
@@ -6,8 +6,7 @@ import { h, msg, trocar } from './ui.js';
 
 let aberta = null;
 
-// aoStatus(id, { status, atualizado_em, fechado_em }) avisa a lista para atualizar a linha sem recarregar
-export function abrirPedido({ id, numero, aoStatus }) {
+export function abrirPedido({ id, numero }) {
   aberta?.fechar();
   let vivo = true;
   const janela = abrirJanela({ titulo: 'Pedido #' + numero, aoFechar: () => { vivo = false; if (aberta === janela) aberta = null; } });
@@ -23,13 +22,7 @@ export function abrirPedido({ id, numero, aoStatus }) {
     }
     if (!vivo) return;
     janela.definirTitulo('Pedido #' + (p.numero || p.id), seloDoPedido(p));
-    trocar(janela.corpo, montarDetalhe(p, {
-      salvarStatus: async novo => {
-        const r = await data.alterarStatus(id, novo);
-        aoStatus?.(id, { status: novo, atualizado_em: r.atualizado_em, fechado_em: r.fechado_em });
-        return r;
-      },
-    }));
+    trocar(janela.corpo, montarDetalhe(p));
     janela.corpo.scrollTop = 0;
   }
   carregar();

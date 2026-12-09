@@ -21,9 +21,6 @@
 .pd-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:600;color:var(--teal-dark)}
 
 /* alterar status */
-.pd-status-linha{display:flex;gap:10px;flex-wrap:wrap}
-.pd-status-linha .pd-campo{flex:1;min-width:180px;width:auto}
-.pd-aviso:empty{display:none}
 
 /* itens */
 .pd-itens-caixa{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius)}

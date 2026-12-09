@@ -22,7 +22,5 @@ export function listar({ status = '', q = '', pagina = 1, limite = 25 } = {}) {
   if (q) p.set('q', q);
   return chamar('?' + p);
 }
-// → pedido + endereco, cliente, itens[], tempo_total_minutos, status_validos[]
+// → pedido + endereco, cliente, itens[], tempo_total_minutos
 export const buscarPedido = async id => (await chamar('/' + id)).pedido;
-// → { status, atualizado_em, fechado_em }
-export const alterarStatus = (id, status) => chamar('/' + id, { method: 'PATCH', body: JSON.stringify({ status }) });

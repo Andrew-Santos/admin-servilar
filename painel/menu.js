@@ -6,6 +6,7 @@ export const MENU = [
   { grupo: 'Cadastros', itens: [
     { id: 'servicos',       titulo: 'Serviços',          icone: 'toolbox' },   // especialidades + os serviços de cada uma
     { id: 'cupons',         titulo: 'Cupons',            icone: 'ticket' },    // cupons de desconto (nome, desconto, CPF exclusivo, usos, validade)
+    { id: 'pagamentos',     titulo: 'Pagamentos',        icone: 'credit-card' },     // formas de pagamento e parcelas que o cliente pode escolher
     { id: 'regioes',        titulo: 'Regiões',           icone: 'map-pin' },
     { id: 'profissionais',  titulo: 'Profissionais',     icone: 'hard-hat' },
   ]},

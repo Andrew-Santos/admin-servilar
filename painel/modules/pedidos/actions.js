@@ -11,7 +11,7 @@ export const STATUS = {
 };
 export const infoStatus = s => STATUS[s] || { texto: String(s || 'Sem status').replace(/_/g, ' ').replace(/^./, c => c.toUpperCase()), cor: '' };
 
-const PAGAMENTO = { pix: 'Pix', cartao: 'Cartão', cartao_credito: 'Cartão de crédito', cartao_debito: 'Cartão de débito', dinheiro: 'Dinheiro', boleto: 'Boleto' };
+const PAGAMENTO = { pix: 'Pix', credito: 'Cartão de crédito', debito: 'Cartão de débito', cartao: 'Cartão', cartao_credito: 'Cartão de crédito', cartao_debito: 'Cartão de débito', dinheiro: 'Dinheiro', boleto: 'Boleto' };
 export const rotuloPagamento = f => (f ? PAGAMENTO[f] || f.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase()) : '');
 
 // ── Formatações ──

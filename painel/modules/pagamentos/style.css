@@ -1,0 +1,12 @@
+/* modules/pagamentos/style.css — só o que é exclusivo desta tela (o resto vem de ../padrao/) */
+.pg{display:flex;flex-direction:column;gap:var(--e4);width:100%;max-width:640px}
+.pg-tit{margin-bottom:var(--e3);font-size:var(--txt-base);font-weight:600}
+.pg-formas{list-style:none}
+.pg-forma{display:flex;align-items:center;gap:var(--e3);padding:var(--e3) 0;border-top:1px solid var(--border)}
+.pg-forma:first-child{border-top:none}
+.pg-forma>i{flex:none;font-size:24px;color:var(--teal-dark)}
+.pg-forma>div{flex:1;min-width:0}
+.pg-pe{display:flex;align-items:center;justify-content:flex-end;gap:var(--e3);flex-wrap:wrap}
+.pg-pe>.ajuda{margin-right:auto}
+.pg-retorno{width:100%}
+.pg-retorno:empty{display:none}

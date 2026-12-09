@@ -1,9 +1,9 @@
-// modules/pedidos/ui-detalhe.js — conteúdo da janela do pedido: lateral, itens, resumo financeiro, endereço e troca de status
+// modules/pedidos/ui-detalhe.js — conteúdo da janela do pedido: lateral, itens, resumo financeiro, endereço (só leitura)
 import { formatarCep, formatarCpf, formatarData, formatarMinutos, formatarMoeda, formatarWhatsapp, infoStatus, nomeCliente, resumoEndereco, rotuloPagamento, somarItens, textoPino, urlGoogleMaps, urlWhatsapp } from './actions.js';
-import { h, icone, linhaDado, msg, selo, trocar } from './ui.js';
+import { h, icone, linhaDado, selo } from './ui.js';
 
 const secao = (titulo, nomeIcone, ...corpo) => h('section', { class: 'pd-secao' }, h('header', {}, icone(nomeIcone), h('h3', { text: titulo })), ...corpo);
-const seloStatus = s => { const e = selo(infoStatus(s)); e.dataset.seloStatus = ''; return e; };
+const seloStatus = s => selo(infoStatus(s));
 export const seloDoPedido = p => seloStatus(p.status);
 
 const linhaValor = (rotulo, valor, classe = '') => h('div', { class: 'pd-fin ' + classe }, h('span', { text: rotulo }), h('b', { text: valor }));
@@ -51,33 +51,6 @@ function cartaoEndereco(e) {
     mapa ? h('a', { class: 'pd-link', href: mapa, target: '_blank', rel: 'noopener noreferrer' }, icone('map-trifold'), ' Ver no Google Maps') : null);
 }
 
-// Alterar status: seletor + botão; o botão mostra "Salvando…" e o resultado aparece embaixo (verde/vermelho).
-// salvar(novoStatus) → Promise (rejeita com Error cuja message vai para a tela)
-function painelStatus(p, salvar) {
-  const lista = [...new Set([p.status, ...(p.status_validos || [])])].filter(Boolean);
-  const sel = h('select', { class: 'pd-campo', 'aria-label': 'Novo status' }, ...lista.map(s => h('option', { value: s, text: infoStatus(s).texto })));
-  sel.value = p.status;
-  const btn = h('button', { type: 'button', class: 'pd-btn primario', disabled: true }, icone('check'), ' Salvar status');
-  const aviso = h('div', { class: 'pd-aviso', 'aria-live': 'polite' });
-  let atual = p.status;
-
-  sel.onchange = () => { btn.disabled = sel.value === atual; trocar(aviso); };
-  btn.onclick = async () => {
-    const novo = sel.value;
-    btn.disabled = sel.disabled = true; trocar(btn, icone('circle-notch'), ' Salvando…'); btn.classList.add('girando');
-    try {
-      await salvar(novo);
-      atual = novo;
-      trocar(aviso, msg(`Status alterado para “${infoStatus(novo).texto}”.`, 'ok'));
-    } catch (e) {
-      sel.value = atual;
-      trocar(aviso, msg(e.message, 'neg'));
-    }
-    btn.classList.remove('girando'); sel.disabled = false; trocar(btn, icone('check'), ' Salvar status'); btn.disabled = sel.value === atual;
-  };
-  return h('div', { class: 'pd-status-ac' }, h('div', { class: 'pd-status-linha' }, sel, btn), aviso);
-}
-
 const lateral = p => {
   const zap = urlWhatsapp(p.telefone || p.cliente?.whatsapp);
   return h('aside', { class: 'pd-lado' },
@@ -91,22 +64,14 @@ const lateral = p => {
     zap ? h('a', { class: 'pd-btn', href: zap, target: '_blank', rel: 'noopener noreferrer' }, icone('whatsapp-logo'), ' Abrir no WhatsApp') : null);
 };
 
-// montarDetalhe(pedido, { salvarStatus(novo) → Promise<{atualizado_em, fechado_em}> }) → elemento
-export function montarDetalhe(p, { salvarStatus }) {
+// montarDetalhe(pedido) → elemento. O status é mudado pelo sistema (pagamento etc.), nunca por aqui.
+export function montarDetalhe(p) {
   const raiz = h('div', { class: 'pd-grade' });
-  const salvar = async novo => {
-    const r = await salvarStatus(novo);
-    p.status = novo;
-    raiz.querySelectorAll('[data-selo-status]').forEach(el => el.replaceWith(seloStatus(novo)));   // lateral e cabeçalho da janela
-    return r;
-  };
   raiz.append(lateral(p), h('div', { class: 'pd-secoes' },
-    secao('Alterar status', 'arrows-clockwise', painelStatus(p, salvar)),
     secao(`Itens (${(p.itens || []).length})`, 'list-checks', tabelaItens(p.itens || [])),
     secao('Resumo financeiro', 'receipt', resumoFinanceiro(p)),
     secao('Cliente', 'identification-card', h('dl', { class: 'pd-dados' },
-      linhaDado('Nome', p.cliente?.nome), linhaDado('CPF', formatarCpf(p.cliente?.cpf)), linhaDado('WhatsApp', formatarWhatsapp(p.cliente?.whatsapp || p.telefone)),
-      p.ultima_msg ? linhaDado('Última mensagem', p.ultima_msg) : null)),
+      linhaDado('Nome', p.cliente?.nome), linhaDado('CPF', formatarCpf(p.cliente?.cpf)), linhaDado('WhatsApp', formatarWhatsapp(p.cliente?.whatsapp || p.telefone)))),
     secao('Endereço', 'map-pin', cartaoEndereco(p.endereco))));
   return raiz;
 }
